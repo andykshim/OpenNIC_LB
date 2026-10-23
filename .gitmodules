@@ -1,0 +1,3 @@
+[submodule "open-nic"]
+	path = open-nic
+	url = https://github.com/Xilinx/open-nic.git
