@@ -1,0 +1,424 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1 (win64) Build 5076996 Wed May 22 18:37:14 MDT 2024
+| Date         : Sat Dec  5 14:01:27 2026
+| Host         : LAPTOP-RAU226IC running 64-bit major release  (build 9200)
+| Command      : report_drc -file open_nic_shell_drc_routed.rpt -pb open_nic_shell_drc_routed.pb -rpx open_nic_shell_drc_routed.rpx
+| Design       : open_nic_shell
+| Device       : xcu55c-fsvh2892-2L-e
+| Speed File   : -2L
+| Design State : Fully Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Report DRC
+
+Table of Contents
+-----------------
+1. REPORT SUMMARY
+2. REPORT DETAILS
+
+1. REPORT SUMMARY
+-----------------
+            Netlist: netlist
+          Floorplan: design_1
+      Design limits: <entire design considered>
+           Ruledeck: default
+             Max violations: <unlimited>
+             Violations found: 75
++-----------+----------+-------------------------------------------------------------------------+------------+
+| Rule      | Severity | Description                                                             | Violations |
++-----------+----------+-------------------------------------------------------------------------+------------+
+| NTCN-10   | Warning  | Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1 | 70         |
+| REQP-1774 | Warning  | RAMB36E2_WRITE_WIDTH_A_18_doesnt_use_WEA32                              | 2          |
+| REQP-1776 | Warning  | RAMB36E2_WRITE_WIDTH_B_18_doesnt_use_WEB72                              | 2          |
+| RTSTAT-10 | Warning  | No routable loads                                                       | 1          |
++-----------+----------+-------------------------------------------------------------------------+------------+
+
+2. REPORT DETAILS
+-----------------
+NTCN-10#1 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[512] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#2 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[513] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#3 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[514] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#4 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[515] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#5 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[516] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#6 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[517] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#7 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[518] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#8 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[519] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#9 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[520] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#10 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[521] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#11 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[522] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#12 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[523] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#13 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[524] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#14 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[525] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#15 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[526] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#16 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[527] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#17 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[528] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#18 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[529] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#19 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[530] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#20 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[531] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#21 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[532] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#22 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[533] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#23 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[534] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#24 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[535] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#25 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[536] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#26 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[537] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#27 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[538] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#28 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[539] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#29 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[540] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#30 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[541] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#31 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[542] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#32 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[543] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#33 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[544] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#34 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[545] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#35 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[546] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#36 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[547] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#37 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[548] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#38 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[549] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#39 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[550] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#40 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[551] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#41 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[552] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#42 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[553] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#43 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[554] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#44 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[555] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#45 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[556] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#46 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[557] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#47 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[558] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#48 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[559] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#49 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[560] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#50 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[561] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#51 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[562] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#52 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[563] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#53 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[564] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#54 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[565] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#55 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[566] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#56 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[567] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#57 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[568] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#58 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[569] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#59 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[570] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#60 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[571] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#61 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[572] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#62 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[573] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#63 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[574] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#64 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[575] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#65 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[593] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#66 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[594] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#67 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[595] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#68 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[596] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#69 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[597] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+NTCN-10#70 Warning
+Net has AUTOPIPELINE_GROUP with a non-FF driver or a fanout more than 1  
+The net box_250mhz_inst/p2p_250mhz_inst/genblk2[0].rx_ppl_inst/inst/axisc_register_slice_0/gen_auto_slr.auto/slr_auto_src/payload_pipe_r[598] of AUTOPIPELINE_GROUP fwd has fanout greater than 1 and/or a combinatorial load and/or it is not driven by a FLOP. It will cause autopipelining optimization to be skipped.
+Related violations: <none>
+
+REQP-1774#1 Warning
+RAMB36E2_WRITE_WIDTH_A_18_doesnt_use_WEA32  
+The RAMB36E2 cell system_config_inst/cms_subsystem_wrapper_inst/cms_subsystem_0_impl/inst/reg_map_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has WRITE_WIDTH_A set to 18. The WEA[3:2] pins should not be connected to active signal.
+Related violations: <none>
+
+REQP-1774#2 Warning
+RAMB36E2_WRITE_WIDTH_A_18_doesnt_use_WEA32  
+The RAMB36E2 cell system_config_inst/cms_subsystem_wrapper_inst/cms_subsystem_0_impl/inst/reg_map_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[1].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has WRITE_WIDTH_A set to 18. The WEA[3:2] pins should not be connected to active signal.
+Related violations: <none>
+
+REQP-1776#1 Warning
+RAMB36E2_WRITE_WIDTH_B_18_doesnt_use_WEB72  
+The RAMB36E2 cell system_config_inst/cms_subsystem_wrapper_inst/cms_subsystem_0_impl/inst/reg_map_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has WRITE_WIDTH_B set to 18. The WEBWE[7:2] pins should not be connected to active signal.
+Related violations: <none>
+
+REQP-1776#2 Warning
+RAMB36E2_WRITE_WIDTH_B_18_doesnt_use_WEB72  
+The RAMB36E2 cell system_config_inst/cms_subsystem_wrapper_inst/cms_subsystem_0_impl/inst/reg_map_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[1].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has WRITE_WIDTH_B set to 18. The WEBWE[7:2] pins should not be connected to active signal.
+Related violations: <none>
+
+RTSTAT-10#1 Warning
+No routable loads  
+48 net(s) have no routable loads. The problem bus(es) and/or net(s) are qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/mdma_c2h_inst/multq_st_en.gen_pfch.mdma_c2h_pfch_inst/u_cache/u_mdma_cache_cam/penc_loc_free/penc_vld,
+qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/mdma_c2h_inst/multq_st_en.gen_pfch.mdma_c2h_pfch_inst/u_cache/u_mdma_cache_cam/penc_srch/penc_out[3:0],
+qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/mdma_c2h_inst/multq_st_en.gen_pfch.mdma_c2h_pfch_inst/u_cache/u_mdma_cache_cam/penc_srch/penc_vld,
+qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/mdma_c2h_inst/multq_st_en.gen_pfch.mdma_c2h_pfch_inst/u_cache/u_mdma_cache_cam/penc_srch2/penc_vld,
+qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/mdma_c2h_inst/multq_st_en.gen_pfch.mdma_c2h_pfch_inst/u_pfch_crdt/u_ctxt_mgr/u_cache/penc_srch/penc_vld,
+qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/mdma_c2h_inst/multq_st_en.multq_st_en_cmpt_en.u_mdma_c2h_wrb/u_ctxt_mgr/u_cache/penc_srch/penc_vld,
+qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/mdma_c2h_inst/multq_st_en.multq_st_en_cmpt_en.u_wr_coal/u_cam/u_cam/penc_loc_free/penc_vld,
+qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/mdma_c2h_inst/multq_st_en.multq_st_en_cmpt_en.u_wr_coal/u_cam/u_cam/penc_srch/penc_vld,
+qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/mdma_c2h_inst/multq_st_en.multq_st_en_cmpt_en.u_wr_coal/u_cam/u_cam/penc_srch2/penc_out[3:0],
+qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/mdma_c2h_inst/multq_st_en.multq_st_en_cmpt_en.u_wr_coal/u_cam/u_cam/penc_srch2/penc_vld
+qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/m_axis_h2c_tcrc[31:0].
+Related violations: <none>
+
+

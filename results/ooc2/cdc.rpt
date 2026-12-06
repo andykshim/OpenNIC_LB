@@ -1,0 +1,89 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2024.1 (win64) Build 5076996 Wed May 22 18:37:14 MDT 2024
+| Date              : Sat Dec  5 08:22:01 2026
+| Host              : LAPTOP-RAU226IC running 64-bit major release  (build 9200)
+| Command           : report_cdc -details -file X://ooc_build/cdc.rpt
+| Design            : l4_lb_322mhz
+| Device            : xcu55c-fsvh2892
+| Speed File        : -2L  PRODUCTION 1.30 05-01-2022
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+CDC Report
+
+ID      Severity  Count  Description
+------  --------  -----  -------------------------------------------------------
+CDC-3   Info          4  1-bit synchronized with ASYNC_REG property
+CDC-9   Info          1  Asynchronous reset synchronized with ASYNC_REG property
+CDC-13  Critical     16  1-bit CDC path on a non-FD primitive
+CDC-15  Warning      32  Clock enable controlled CDC structure detected
+
+Source Clock: cmac_clk
+Destination Clock: axil_aclk
+CDC Type: No Common Primary Clock
+
+Row  ID      Severity  Description                                     Depth  Exception                Source (From)                   Destination (To)
+---  ------  --------  ----------------------------------------------  -----  -----------------------  ------------------------------  -----------------------------------
+  1  CDC-3   Info      1-bit synchronized with ASYNC_REG property          2  Max Delay Datapath Only  lb_axil_inst/snap_ack_c_reg/C   lb_axil_inst/ack_sync_a_reg[0]/D
+  2  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[1][0]/C   lb_axil_inst/s_axil_rdata_reg[0]/D
+  3  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[3][33]/C  lb_axil_inst/s_axil_rdata_reg[1]/D
+  4  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[3][34]/C  lb_axil_inst/s_axil_rdata_reg[2]/D
+  5  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[3][35]/C  lb_axil_inst/s_axil_rdata_reg[3]/D
+  6  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[3][36]/C  lb_axil_inst/s_axil_rdata_reg[4]/D
+  7  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[3][37]/C  lb_axil_inst/s_axil_rdata_reg[5]/D
+  8  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[3][38]/C  lb_axil_inst/s_axil_rdata_reg[6]/D
+  9  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[3][39]/C  lb_axil_inst/s_axil_rdata_reg[7]/D
+ 10  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[3][40]/C  lb_axil_inst/s_axil_rdata_reg[8]/D
+ 11  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[3][41]/C  lb_axil_inst/s_axil_rdata_reg[9]/D
+ 12  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[3][42]/C  lb_axil_inst/s_axil_rdata_reg[10]/D
+ 13  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[3][43]/C  lb_axil_inst/s_axil_rdata_reg[11]/D
+ 14  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[3][44]/C  lb_axil_inst/s_axil_rdata_reg[12]/D
+ 15  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[3][45]/C  lb_axil_inst/s_axil_rdata_reg[13]/D
+ 16  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[3][46]/C  lb_axil_inst/s_axil_rdata_reg[14]/D
+ 17  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[3][47]/C  lb_axil_inst/s_axil_rdata_reg[15]/D
+ 18  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[4][48]/C  lb_axil_inst/s_axil_rdata_reg[16]/D
+ 19  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[4][17]/C  lb_axil_inst/s_axil_rdata_reg[17]/D
+ 20  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[2][50]/C  lb_axil_inst/s_axil_rdata_reg[18]/D
+ 21  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[2][51]/C  lb_axil_inst/s_axil_rdata_reg[19]/D
+ 22  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[2][52]/C  lb_axil_inst/s_axil_rdata_reg[20]/D
+ 23  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[2][53]/C  lb_axil_inst/s_axil_rdata_reg[21]/D
+ 24  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[4][54]/C  lb_axil_inst/s_axil_rdata_reg[22]/D
+ 25  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[2][55]/C  lb_axil_inst/s_axil_rdata_reg[23]/D
+ 26  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[2][56]/C  lb_axil_inst/s_axil_rdata_reg[24]/D
+ 27  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[2][57]/C  lb_axil_inst/s_axil_rdata_reg[25]/D
+ 28  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[4][58]/C  lb_axil_inst/s_axil_rdata_reg[26]/D
+ 29  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[4][27]/C  lb_axil_inst/s_axil_rdata_reg[27]/D
+ 30  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[2][60]/C  lb_axil_inst/s_axil_rdata_reg[28]/D
+ 31  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[2][61]/C  lb_axil_inst/s_axil_rdata_reg[29]/D
+ 32  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[4][62]/C  lb_axil_inst/s_axil_rdata_reg[30]/D
+ 33  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  lb_axil_inst/snap_reg[2][63]/C  lb_axil_inst/s_axil_rdata_reg[31]/D
+
+Source Clock: axil_aclk
+Destination Clock: cmac_clk
+CDC Type: No Common Primary Clock
+
+Row  ID      Severity  Description                                              Depth  Exception                Source (From)                                     Destination (To)
+---  ------  --------  -------------------------------------------------------  -----  -----------------------  ------------------------------------------------  --------------------------------------------------------------
+  1  CDC-3   Info      1-bit synchronized with ASYNC_REG property                   2  Max Delay Datapath Only  lb_axil_inst/clr_tgl_a_reg/C                      lb_axil_inst/clr_sync_reg[0]/D
+  2  CDC-3   Info      1-bit synchronized with ASYNC_REG property                   2  Max Delay Datapath Only  lb_axil_inst/enable_a_reg/C                       lb_axil_inst/en_sync_reg[0]/D
+  3  CDC-3   Info      1-bit synchronized with ASYNC_REG property                   2  Max Delay Datapath Only  lb_axil_inst/snap_req_a_reg/C                     lb_axil_inst/req_sync_reg[0]/D
+  4  CDC-13  Critical  1-bit CDC path on a non-FD primitive                         0  Max Delay Datapath Only  lb_pipeline_inst/u_lookup/maglev_last_reg[0]/C    lb_pipeline_inst/u_lookup/be_mem_reg_0/ADDRARDADDR[6]
+  5  CDC-13  Critical  1-bit CDC path on a non-FD primitive                         0  Max Delay Datapath Only  lb_pipeline_inst/u_lookup/maglev_last_reg[1]/C    lb_pipeline_inst/u_lookup/be_mem_reg_0/ADDRARDADDR[7]
+  6  CDC-13  Critical  1-bit CDC path on a non-FD primitive                         0  Max Delay Datapath Only  lb_pipeline_inst/u_lookup/maglev_last_reg[2]/C    lb_pipeline_inst/u_lookup/be_mem_reg_0/ADDRARDADDR[8]
+  7  CDC-13  Critical  1-bit CDC path on a non-FD primitive                         0  Max Delay Datapath Only  lb_pipeline_inst/u_lookup/maglev_last_reg[3]/C    lb_pipeline_inst/u_lookup/be_mem_reg_0/ADDRARDADDR[9]
+  8  CDC-13  Critical  1-bit CDC path on a non-FD primitive                         0  Max Delay Datapath Only  lb_pipeline_inst/u_lookup/maglev_last_reg[4]/C    lb_pipeline_inst/u_lookup/be_mem_reg_0/ADDRARDADDR[10]
+  9  CDC-13  Critical  1-bit CDC path on a non-FD primitive                         0  Max Delay Datapath Only  lb_pipeline_inst/u_lookup/maglev_last_reg[5]/C    lb_pipeline_inst/u_lookup/be_mem_reg_0/ADDRARDADDR[11]
+ 10  CDC-13  Critical  1-bit CDC path on a non-FD primitive                         0  Max Delay Datapath Only  lb_pipeline_inst/u_lookup/maglev_last_reg[6]/C    lb_pipeline_inst/u_lookup/be_mem_reg_0/ADDRARDADDR[12]
+ 11  CDC-13  Critical  1-bit CDC path on a non-FD primitive                         0  Max Delay Datapath Only  lb_pipeline_inst/u_lookup/maglev_last_reg[7]/C    lb_pipeline_inst/u_lookup/be_mem_reg_0/ADDRARDADDR[13]
+ 12  CDC-13  Critical  1-bit CDC path on a non-FD primitive                         0  Max Delay Datapath Only  lb_pipeline_inst/u_lookup/maglev_last_reg[0]/C    lb_pipeline_inst/u_lookup/be_mem_reg_1/ADDRARDADDR[5]
+ 13  CDC-13  Critical  1-bit CDC path on a non-FD primitive                         0  Max Delay Datapath Only  lb_pipeline_inst/u_lookup/maglev_last_reg[1]/C    lb_pipeline_inst/u_lookup/be_mem_reg_1/ADDRARDADDR[6]
+ 14  CDC-13  Critical  1-bit CDC path on a non-FD primitive                         0  Max Delay Datapath Only  lb_pipeline_inst/u_lookup/maglev_last_reg[2]/C    lb_pipeline_inst/u_lookup/be_mem_reg_1/ADDRARDADDR[7]
+ 15  CDC-13  Critical  1-bit CDC path on a non-FD primitive                         0  Max Delay Datapath Only  lb_pipeline_inst/u_lookup/maglev_last_reg[3]/C    lb_pipeline_inst/u_lookup/be_mem_reg_1/ADDRARDADDR[8]
+ 16  CDC-13  Critical  1-bit CDC path on a non-FD primitive                         0  Max Delay Datapath Only  lb_pipeline_inst/u_lookup/maglev_last_reg[4]/C    lb_pipeline_inst/u_lookup/be_mem_reg_1/ADDRARDADDR[9]
+ 17  CDC-13  Critical  1-bit CDC path on a non-FD primitive                         0  Max Delay Datapath Only  lb_pipeline_inst/u_lookup/maglev_last_reg[5]/C    lb_pipeline_inst/u_lookup/be_mem_reg_1/ADDRARDADDR[10]
+ 18  CDC-13  Critical  1-bit CDC path on a non-FD primitive                         0  Max Delay Datapath Only  lb_pipeline_inst/u_lookup/maglev_last_reg[6]/C    lb_pipeline_inst/u_lookup/be_mem_reg_1/ADDRARDADDR[11]
+ 19  CDC-13  Critical  1-bit CDC path on a non-FD primitive                         0  Max Delay Datapath Only  lb_pipeline_inst/u_lookup/maglev_last_reg[7]/C    lb_pipeline_inst/u_lookup/be_mem_reg_1/ADDRARDADDR[12]
+ 20  CDC-9   Info      Asynchronous reset synchronized with ASYNC_REG property      2  Max Delay Datapath Only  reset_inst/FSM_onehot_state_slowest_clk_reg[1]/C  reset_inst/genblk2[1].reset_sync_inst/arststages_ff_reg[0]/CLR
+

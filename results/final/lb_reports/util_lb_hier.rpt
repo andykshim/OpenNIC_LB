@@ -1,0 +1,44 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1 (win64) Build 5076996 Wed May 22 18:37:14 MDT 2024
+| Date         : Sat Dec  5 15:46:45 2026
+| Host         : LAPTOP-RAU226IC running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -hierarchical_depth 4 -cells [get_cells -hier -filter {NAME =~ *l4_lb_322mhz_inst}] -file X:/reimpl/lb_reports/util_lb_hier.rpt
+| Design       : open_nic_shell
+| Device       : xcu55c-fsvh2892-2L-e
+| Speed File   : -2L
+| Design State : Routed
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++----------------------------------+----------------------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+|             Instance             |                    Module                    | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++----------------------------------+----------------------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+| l4_lb_322mhz_inst                |                                 l4_lb_322mhz |       2989 |       2657 |       0 |  332 | 7118 |     17 |      1 |    0 |          0 |
+|   l4_lb_322mhz_inst              |                                 l4_lb_322mhz |       2989 |       2657 |       0 |  332 | 7118 |     17 |      1 |    0 |          0 |
+|     lb_axil_inst                 |                                      lb_axil |        220 |        220 |       0 |    0 |  560 |      0 |      0 |    0 |          0 |
+|     lb_pipeline_inst             |                                  lb_pipeline |        896 |        564 |       0 |  332 | 3042 |     17 |      1 |    0 |          0 |
+|       (lb_pipeline_inst)         |                                  lb_pipeline |          4 |          4 |       0 |    0 |  258 |      0 |      0 |    0 |          0 |
+|       u_hash                     |                                         hash |          4 |          4 |       0 |    0 |  670 |      0 |      0 |    0 |          0 |
+|       u_lookup                   |                                       lookup |        403 |         71 |       0 |  332 |   88 |     17 |      1 |    0 |          0 |
+|       u_parser                   |                                       parser |        284 |        284 |       0 |    0 |  718 |      0 |      0 |    0 |          0 |
+|       u_rewrite                  |                                      rewrite |        217 |        217 |       0 |    0 | 1308 |      0 |      0 |    0 |          0 |
+|     port[0].rx_slice_0_inst      | axi_stream_register_slice__parameterized4_79 |        290 |        290 |       0 |    0 |  588 |      0 |      0 |    0 |          0 |
+|     port[0].rx_slice_1_inst      | axi_stream_register_slice__parameterized4_80 |        290 |        290 |       0 |    0 |  588 |      0 |      0 |    0 |          0 |
+|     reset_inst                   |                generic_reset__parameterized0 |         12 |         12 |       0 |    0 |   15 |      0 |      0 |    0 |          0 |
+|       (reset_inst)               |                generic_reset__parameterized0 |         12 |         12 |       0 |    0 |   13 |      0 |      0 |    0 |          0 |
+|       genblk2[1].reset_sync_inst |                         xpm_cdc_async_rst__3 |          0 |          0 |       0 |    0 |    2 |      0 |      0 |    0 |          0 |
+|     tx_in_slice_inst             | axi_stream_register_slice__parameterized4_81 |        697 |        697 |       0 |    0 | 1168 |      0 |      0 |    0 |          0 |
+|     tx_out_slice_inst            | axi_stream_register_slice__parameterized4_82 |        584 |        584 |       0 |    0 | 1157 |      0 |      0 |    0 |          0 |
++----------------------------------+----------------------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

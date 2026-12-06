@@ -1,0 +1,165 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{ECE 509 Project Progress Report 2}
+
+
+\author{\IEEEauthorblockN{ Andrew Shim}
+\IEEEauthorblockA{\textit{University of Illinois Urbana-Champaign} \\
+akshim2@illinois.edu}
+
+}
+
+\maketitle
+
+\begin{abstract}
+Insert Abstract here
+\end{abstract}
+
+\begin{IEEEkeywords}
+keywords here
+\end{IEEEkeywords}
+
+
+\section{Motivation}
+The modern networking infrastructure demands faster speeds, higher throughput and latency performance, and countless features such as load balancing that consume CPU cycles that could otherwise serve application workloads. As line rates scale to 100 Gbps and beyond, software based approaches face fundamental issues with both throughput and latency performance. This project explores FPGA-based hardware acceleration of L4 load balancing, implementing Google's Maglev consistent hashing algorithm as a fully pipelined plugin for the AMD OpenNIC shell at 100 Gbps line rate.
+
+
+\section{Related Work}
+The networking architecture is rapidly evolving in response to multiple well documented trends. For decades, computing performance scaled year-over-year due to increasing transistor density, a well known trend known as Moore’s Law. The end of Moore’s law has led to a widening gap between single core processing speeds and networking throughput \cite{survey}. At the same time, our modern applications require faster networking speeds, higher throughput and latency performance, and countless features such as firewalls, virtual tunneling, load balancing, etc. Many have noted the increase in CPU processing required for these networking functions \cite{roce}, \cite{azure}. Lastly, it is important to note the rise of distributed or cloud computing. For the various companies that provide Infrastructure-as-a-Service, this CPU overhead is directly associated with a cost. The same CPU usage could be sold to run application-level programs \cite{azure}.
+
+As a result, various solutions have been explored to reduce the CPU utilization for network functions, with SmartNIC’s being one popular solution. The term “SmartNIC” is not well defined, it is more of an umbrella term that encompasses many different hardware types and applications \cite{survey}. At the most basic level, the networking hardware can implement certain networking functions, reducing the load on the endhost CPU, an approach more accurately described as an “offload NIC”. More ambitious designs leverage an embedded SOC to do custom or domain specific packet processing \cite{survey}.
+
+One option for SmartNIC hardware is using custom ASIC. This has the potential for highest performance, but comes at the cost of poor programmability and flexibility \cite{softnic}. Engineering ASIC chips are also expensive in terms of cost and time. Some have designed multicore SOCs for packet processing, which provides high flexibility, but has poor performance scaling, and may not be suitable for 100+ GbE \cite{azure}.
+
+FPGAs utilize programmable logic fabric, and can be a great solution, representing high and consistent performance while providing enough flexibility. FPGAs have always been a common choice for creating programmable hardware \cite{netfpga}, and many have leveraged FPGAs in SmartNICs \cite{azure}, \cite{triton}. 
+
+One network function that is critical at scale is load balancing, which aims to distribute incoming user requests across backend servers to balance utilization. Google’s Maglev \cite{maglev} is a widely deployed L4 load balancer that operates entirely in software on commodity Linux servers. Maglev receives packets destined for a Virtual IP (VIP), hashes the 5-tuple (source/destination IP, source/destination port, protocol) to select a backend server, and forwards the packet using GRE encapsulation. For increased failure tolerance, Maglev introduces a consistent hashing algorithm.
+
+Maglev’s software implementation achieves high throughput but comes at significant cost. Dedicated CPU cores must be reserved for packet processing, consuming compute resources. In terms of latency, the software implementation has a best-case forwarding latency of approximately 350 ns, but batching delays can push this to 50 $\mu$s, and full-buffer scenarios to 300 $\mu$s \cite{maglev}. Furthermore, the reference's  results show that throughput eventually hits a ceiling imposed by NIC hardware, regardless of how many CPU threads are added, the hardware is ultimately the bottleneck.
+
+These limitations could be improved with hardware acceleration. The core Maglev data path is a simple,fixed pipeline with no branching or data-dependent control flow. This makes it an ideal candidate for FPGA implementation, where a fully pipelined design can process one packet per clock cycle at deterministic, and low latency.
+
+Existing work on hardware-accelerated load balancing includes Silkroad \cite{silkroad}, which implements L4 load balancing on programmable switching ASICs, demonstrating the viability of hardware-based load balancing. FGLB \cite{fglb} implements an FPGA-based load balancer on a 100G SmartNIC but targets intra-server traffic distribution across CPU cores rather than network-level backend selection. An open-source FPGA load balancer \cite{git} demonstrates the concept on a development board but uses naive hash-ring programming rather than a consistent hashing algorithm and does not target a production NIC platform.
+
+To the author's knowledge, no open-source hardware implementation of Maglev’s consistent hashing algorithm exists for 100G FPGA NIC platforms. This project addresses that gap by implementing a Maglev-style L4 load balancer as a fully pipelined RTL plugin for the AMD OpenNIC shell, targeting the Alveo U250/U55C at 100 Gbps line rate. The Maglev lookup table resides in on-chip BRAM and is populated by host software via AXI-Lite, preserving the software-controlled policy flexibility of the original Maglev design while eliminating CPU involvement from the data path entirely.
+
+
+\section{Key Challenges}
+The successful completion of this project can be characterized by the solution to the following key challenges:
+\begin{itemize}
+    \item \textbf{RTL correctness and verification:} The design must be functionally verified before synthesis. This will require building testbenches with realistic packet stimulus, and checking for scenarios such as single-packet, bursts, backpressure, etc.
+    \item \textbf{Timing closure at 322 MHz:} All combinational paths must meet the 3.1 ns clock period on the FPGA.
+    \item \textbf{Performance evaluation without hardware:} Hardware availability is still uncertain at this stage. The evaluation must rely on simulation-based cycle counts for latency, sustained-throughput analysis from the pipeline architecture, and CMAC/QDMA latency quoted from datasheets.
+\end{itemize}
+
+As mentioned in the first progress report, there were a few design decisions to be finalized during the process of RTL development. These have mostly been resolved at this point, and will be discussed in the Solution Sketch section of this report.
+
+\section{Solution Sketch}
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\linewidth]{509.jpg}
+    \caption{Datapath Pipeline}
+    \label{fig:pipeline}
+\end{figure}
+Figure \ref{fig:pipeline} shows the pipelined datapath for the Load Balancer logic. It is a 7 stage pipeline that processes the first 64 bytes of each packet. It parses the 5-tuple, hashes it with CRC32, looks up the Maglev table in BRAM, reads the backend configuration from a second BRAM, and rewrites the packet headers. The Maglev table is populated by the host software via AXI-Lite writes.
+
+The first stage of the pipeline is the parser, which extracts the 5-tuple that identifies a flow: source IP, destination IP, source port, destination port, and protocol. Each beat of the pipeline is 512 bits (64 bytes) wide, so the first beat of a packet holds all of the L2, L3, and L4 fields the design needs, even with a VLAN tag. Parsing can therefore be done at fixed offsets on the first beat, without buffering the packet. In an untagged frame, the protocol is at byte 23, the source and destination IPs are at bytes 26--29 and 30--33, and the source and destination ports are at bytes 34--35 and 36--37. An 802.1Q VLAN tag, detected by an EtherType of 0x8100, shifts each of these offsets by 4 bytes. The parser also captures the fields needed for the incremental checksum update in the rewrite stage: the original destination IP, the IP header checksum, and the L4 checksum, whose offset depends on whether the packet is TCP or UDP.
+
+Our design assumes IPv4 and works for both TCP and UDP. IPv6 and other unsupported traffic, such as ARP, are flagged as non-load-balanced and passed through unmodified, so control-plane protocols continue to work. The same applies to several corner cases: IPv4 packets with header options (IHL $\neq$ 5), which move the L4 header to a variable offset; IP fragments, since non-first fragments carry no L4 header; frames with more than one VLAN tag; and frames too short to contain the L4 checksum. Later beats of a packet pass through unchanged, while the parsed fields are held until the next packet. Frame errors are reported by the MAC on the last beat, after the parser has already classified the packet on its first beat. Errored frames, indicated by the \texttt{tuser\_err} signal, are therefore passed through the pipeline so that they can be dropped at the end.
+
+The next stage in the pipeline is the hashing module, which turns the 5-tuple into an index into the Maglev table. It receives the AXI-Stream data from the parser, along with the extracted 5-tuple, the checksum fields, and control signals such as \texttt{parsed\_valid}, \texttt{is\_lb\_packet}, and \texttt{is\_vlan}. The stage computes a standard CRC-32 (IEEE 802.3) over the 13 bytes of the 5-tuple. Because the input length is fixed, the CRC unrolls into a parallel XOR tree. This also matches Python's \texttt{zlib.crc32}, which serves as the testbench reference.
+
+The 32-bit CRC $h$ must then be reduced to an index into the 65,537-entry table, which requires computing $h \bmod 65537$. A general modulo operation is expensive in hardware, but 65537 is a Fermat prime ($2^{16}+1$), so $2^{16} \equiv -1 \pmod{65537}$. Writing $h$ in terms of its upper and lower 16-bit halves $H$ and $L$ gives
+\begin{equation}
+h = 2^{16}H + L \equiv L - H \pmod{65537}.
+\end{equation}
+Since $L - H$ lies in the range $[-65535, 65535]$, a single conditional addition of 65537 produces the remainder. This requires only a subtractor and an adder, with no multiplier. The result is the exact remainder rather than an approximation, so every entry of the prime-sized table remains reachable and the table size required by Maglev's algorithm is preserved. The resulting index is 17 bits wide, since its range is 0 to 65,536. The hash stage passes this index to the lookup stage, along with the AXI-Stream data and a metadata bundle containing the control signals, the protocol, and the checksum fields. Every packet receives an index, but the rewrite stage will ignore it for non-load-balanced packets.
+
+A key design goal is faithfulness to Maglev's consistent hashing algorithm. Unlike existing FPGA load balancers that use naive hash-ring programming or simplified schemes, this design preserves the prime-sized lookup table with 65,537 entries. This algorithm gives Maglev minimal-disruption and uniform-distribution guarantees. 
+
+The Maglev table population algorithm runs on the host CPU and writes the completed table to BRAM via AXI-Lite. This separation means that the hardware pipeline stays simple and fully deterministic, while the control plane retains the full flexibility of the original Maglev algorithm. The host can add or remove backends and regenerate the table at any time, although this should happen at time scales of seconds to minutes. Compared to the data line rate, the BRAM contents are essentially static. For the purposes of this project, a static lookup table will be used.
+
+The design is intended as a plugin for the AMD OpenNIC shell, an open-source FPGA-based NIC platform that targets Alveo accelerator cards. The OpenNIC shell provides an infrastructure skeleton, including a PCIe DMA engine, a 100G Ethernet MAC, and two user-programmable "boxes" as insertion points for custom logic. 
+
+The two boxes operate at different clock frequencies and are connected in series, bridged by a packet adapter that handles the clock domain crossing. Packets flow through the shell as 512-bit AXI-Stream transactions. The shell also provides an AXI-Lite control interface, allowing host software to read and write plugin registers without any driver modifications. 
+
+Our load balancer is implemented in the 322 MHz box, placing it directly adjacent to the MAC with no CDC. This minimizes latency and avoids the complexity of the packet adapter. The result will be a “bump-in-the-wire” FPGA-based load balancing logic.
+
+\section{Implementation and Evaluation plan}
+\subsection{Implementation}
+\begin{enumerate}
+    \item Write RTL modules: parser, hash, lookup, rewrite, AXI-Lite, top-level pipeline
+    \item Testbench verification: single packet, burst, backpressure, checksum correctness, multi-backend distribution
+    \item Create plugin directory structure for OpenNIC
+    \item Vivado synthesis and implementation targeting xcu250, timing closure at 322 MHz
+\end{enumerate}
+
+\subsection{Evaluation}
+\begin{enumerate}
+    \item Resource utilization: LUTs, FFs, BRAMs from Vivado reports
+    \item Pipeline latency: cycle count from simulation
+    \item End-to-end latency model: pipeline latency (measured) + CMAC latency (quoted) + QDMA latency (quoted)
+    \item Throughput: verify 1 packet/cycle sustained. Weak result without live hardware
+    \item If hardware available: on-card testing with generated traffic over wire
+    \item Software baseline: compare latency and throughput against published software Maglev results \cite{maglev}. Where the published results lack a metric such as CPU usage, we could consider a cycles-per-packet microbenchmark of the same datapath in software, used to estimate a lower bound on the CPU cores needed at 100 Gbps
+\end{enumerate}
+
+\section{Progress Made so Far}
+So far, a survey of related work was conducted, looking at published results on the SmartNIC landscape, load balancing algorithms, existing hardware implementations, etc. A simple feasibility analysis was conducted to estimate the LUT and BRAM usage of the intended design, to ensure both are within the ts of the target hardware. Preliminary exploration of the OpenNIC framework was conducted, the intended architecture was outlined, and the first RTL modules have been started.
+
+Since the first progress report, the first two pipeline stages have been implemented and tested in simulation. A testbench environment was set up using cocotb, the Icarus Verilog simulator, and the cocotbext-axi library for AXI-Stream bus models, along with a custom packet generator shared between testbenches. The parser RTL was written, and its field extraction and packet classification were verified against a Python reference model. The test frames, sent with and without a VLAN tag, cover both accepted traffic and each of the rejection cases described above. The hashing algorithm was decided as described above, and the hash RTL was written and unit tested with the parser connected in front of it. Its output was checked against Python's \texttt{zlib.crc32}, and each corner case of the modulo reduction was tested. The two stages were also run with randomized traffic containing idle cycles and backpressure, and back-to-back single-beat frames were confirmed to pass at one frame per cycle.
+
+\section{Tentative Timeline}
+Due 11/13: Complete remaining RTL modules: lookup, rewrite, AXI-Lite slave, top-level pipeline, and unit testing
+
+Due 11/18: Integrate into OpenNIC plugin, Vivado Synthesis + Implementation
+
+Due 11/30: Complete performance analysis, including software baseline
+
+Due 12/6: Final Report
+
+
+
+\section{AI use Acknowledgment}
+AI was used to assist parts of this project, including exploring project possibilities, finding relevant work, and writing code. The RTL of parser.sv and hash.sv were first written by the author, with AI used for review and debugging. The testbench framework was generated by AI and the individual test cases were chosen by the author, and reviewd by AI. The entire draft for this report was written by the author, with edits made collaboratively by AI and the author.
+
+
+\section{Summary of Changes in Report 2}
+\begin{itemize}
+    \item \textbf{Key Challenges:} Updated the status of the design decisions from the first report, which have mostly been resolved.
+    \item \textbf{Solution Sketch:} Added descriptions of the parser and hash stages. The parser description covers field offsets, VLAN handling, unsupported traffic, corner cases, and frame errors. The hash description covers the CRC-32 hash and the exact modulo 65537 reduction.
+    \item \textbf{Evaluation:} Added a software baseline comparison against published Maglev results, with a possible cycles-per-packet microbenchmark for metrics the published results do not cover.
+    \item \textbf{Progress Made so Far:} Added the testbench environment, the parser and hash RTL, and their simulation results.
+    \item \textbf{Tentative Timeline:} Revised the remaining milestones and dates.
+\end{itemize}
+
+
+
+\begin{thebibliography}{00}
+\bibitem{survey} K. Elie, C. Samia, A. Mazloum, A. AlSabeh, J. Gomez, and J. Crichigno, “A Comprehensive Survey on SmartNICs: Architectures, Development Models, Applications, and Research Directions,” May 15, 2024. doi: 10.1109/ACCESS.2024.3437203.
+\bibitem{roce} C. Guo et al., “RDMA Over Commodity Ethernet at Scale,” Proceedings of the 2016 ACM SIGCOMM Conference, pp. 202–215, Aug. 2016, doi: 10.1145/2934872.2934908.
+\bibitem{azure} D. Firestone et al., “Azure Accelerated Networking: SmartNICs in the Public Cloud,” Apr. 2018. Accessed: Oct. 12, 2026. [Online]. Available: https://www.microsoft.com/en-us/research/wp-content/uploads/2018/03/Azure\_SmartNIC\_NSDI\_2018.pdf
+\bibitem{softnic} S. Han, K. Jang, A. Panda, S. Palkar, D. Han, and S. Ratnasamy, “SoftNIC: A Software NIC to Augment Hardware,” Berkeley, CA: University of California at Berkeley, May 2015. Accessed: Oct. 12, 2026. [Online]. Available: https://www2.eecs.berkeley.edu/Pubs/TechRpts/2015/Archive/EECS-2015-155.pdf
+\bibitem{netfpga} J. W. Lockwood et al., "NetFPGA--An Open Platform for Gigabit-Rate Network Switching and Routing," 2007 IEEE International Conference on Microelectronic Systems Education (MSE'07), San Diego, CA, USA, 2007, pp. 160-161, doi: 10.1109/MSE.2007.69. 
+\bibitem{triton} X. Li et al., “Triton: A Flexible Hardware Offloading Architecture for Accelerating Apsara vSwitch in Alibaba Cloud,” Proceedings of the ACM SIGCOMM 2024 Conference, pp. 750–763, Aug. 2024, doi: 10.1145/3651890.3672224.
+\bibitem{maglev} D. Eisenbud et al., “Maglev: A Fast and Reliable Software Network Load Balancer.” Proceedings of the 13Th Usenix Conference on Networked Systems Design and Implementation,” Guide Proceedings, 2016, doi: 10.5555/2930611.2930645.
+\bibitem{silkroad} R. Miao, H. Zeng, C. Kim, J. Lee, and M. Yu, “SilkRoad,” Proceedings of the Conference of the ACM Special Interest Group on Data Communication, pp. 15–28, Aug. 2017, doi: 10.1145/3098822.3098824.
+\bibitem{fglb} X. Huang, Z. Guo, and M. Song, “FGLB: A Fine‐Grained Hardware Intra‐Server Load Balancer Based on 100 G FPGA SmartNIC,” International Journal of Network Management, vol. 32, no. 6, Aug. 2022, doi: 10.1002/nem.2211.
+\bibitem{git} J. Urbańczyk, “FPGA Load Balancer,” GitHub. Accessed: Oct. 12, 2026. [Online]. Available: https://github.com/xThaid/fpga-lb
+
+
+\end{thebibliography}
+
+
+\end{document}

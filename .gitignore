@@ -1,2 +1,12 @@
 iverilog/
 test/
+export_chat/
+temp.md
+diary.md
+plan.md
+sim/**/sim_build/
+sim/**/__pycache__/
+sim/**/results.xml
+*.vcd
+*.fst
+results/**/*.log
