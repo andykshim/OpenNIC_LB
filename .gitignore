@@ -10,3 +10,4 @@ sim/**/results.xml
 *.vcd
 *.fst
 results/**/*.log
+papers/

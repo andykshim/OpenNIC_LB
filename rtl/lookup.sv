@@ -102,9 +102,11 @@ module lookup
     // ---------------------------------------------------------------
     // Maglev table (cycles 1-2)
     // ---------------------------------------------------------------
-    // cascade_height 4: the default 8-high cascade (7 CASDOUT hops, ~2.8 ns
-    // clk->out, output reg not merged) missed 322 MHz by 0.24 ns in OOC.
-    // Two 4-high cascades + a LUT mux in front of maglev_q fits.
+    // cascade_height 4: the default mapping (2 x 8-high cascades of 8Kx4,
+    // 7 CASDOUT hops, ~2.8 ns clk->out, output reg not merged) missed
+    // 322 MHz by 0.24 ns in OOC. With the limit Vivado uses 4 x 4-high
+    // cascades of 16Kx2 (one per 2 output bits, no mux), and maglev_q merges
+    // into the last BRAM's output register (DOB_REG=1).
     (* ram_style = "block", cascade_height = 4 *)
     logic [BE_IDX_W-1:0] maglev_mem [65536];
     logic [BE_IDX_W-1:0] maglev_last;          // entry 65536

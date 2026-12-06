@@ -6,7 +6,9 @@ reset handshake, AXI-Lite reaching lb_axil, TX port 0 through lb_pipeline
 latency (1 + 7 + 1 = 9 cycles) and gap-free back-to-back output.
 """
 
+import csv
 import logging
+import math
 
 import cocotb
 from cocotb.clock import Clock
@@ -42,6 +44,7 @@ class TB:
         for x in (self.tx_src, self.tx_snk, self.rx_src, self.rx_snk, self.axil.write_if, self.axil.read_if):
             x.log.setLevel(logging.WARNING)
         self.in_first, self.out_beats = [], []      # (cycle, tlast/first) logs
+        self.in_beats, self.out_bytes = [], []      # (cycle, tlast, nbytes) / nbytes per out beat
         cocotb.start_soon(self._mon())
 
     async def _mon(self):
@@ -53,9 +56,12 @@ class TB:
             if d.s_axis_adap_tx_322mhz_tvalid.value == 1 and d.s_axis_adap_tx_322mhz_tready.value == 1:
                 if not in_pkt:
                     self.in_first.append(cyc)
+                self.in_beats.append((cyc, int(d.s_axis_adap_tx_322mhz_tlast.value),
+                                      bin(int(d.s_axis_adap_tx_322mhz_tkeep.value)).count("1")))
                 in_pkt = d.s_axis_adap_tx_322mhz_tlast.value != 1
             if d.m_axis_cmac_tx_tvalid.value == 1 and d.m_axis_cmac_tx_tready.value == 1:
                 self.out_beats.append((cyc, int(d.m_axis_cmac_tx_tlast.value)))
+                self.out_bytes.append(bin(int(d.m_axis_cmac_tx_tkeep.value)).count("1"))
 
     async def reset(self):
         d = self.dut
@@ -80,6 +86,19 @@ def check_lb(out: bytes, frame: bytes):
     assert mask_csums(out) == mask_csums(exp), "rewritten bytes wrong"
     p = pktgen.parse_frame(out)
     assert p.ip_csum_ok and p.l4_csum_ok, "bad checksum after rewrite"
+
+
+async def config_backend1(tb, idxs):
+    """Backend 1 valid; table entries idxs -> backend 1; LB enabled."""
+    w = tb.axil.write_dword
+    await w(BE_BASE + 16 * 1 + 0x0, IP1)
+    await w(BE_BASE + 16 * 1 + 0x4, MAC1 & 0xFFFFFFFF)
+    await w(BE_BASE + 16 * 1 + 0x8, MAC1 >> 32)
+    await w(BE_BASE + 16 * 1 + 0xC, 1)
+    for i in idxs:
+        await w(TABLE_ADDR, i); await w(TABLE_DATA, 1)
+    await w(CTRL, 1)
+    await ClockCycles(tb.dut.cmac_clk, 10)
 
 
 @cocotb.test()
@@ -135,3 +154,87 @@ async def test_smoke(dut):
     n_lb = 1 + len(frames)
     assert c == {"pkt": n_lb + 2, "lb": n_lb, "bypass": 1, "no_backend": 1, "err": 0}, c
     dut._log.info("counters over AXI-Lite: %s", c)
+
+
+# ---------------------------------------------------------------------------
+# Analysis item 1: throughput vs packet size
+# ---------------------------------------------------------------------------
+F_CMAC = 322.265625e6        # nominal cmac_clk (txoutclk_out[0], 3.103 ns)
+FCS, WIRE_OVH = 4, 20        # FCS added by CMAC; preamble+SFD 8 + IFG 12
+SIZES = [64, 65, 69, 128, 256, 512, 1024, 1518]   # Ethernet frame incl. FCS
+N_PKTS = 100
+
+
+@cocotb.test()
+async def test_throughput(dut):
+    """Back-to-back LB frames per size: measured beats/cycle on m_axis_cmac_tx.
+
+    Bus frame = L - 4 (no FCS on the AXIS bus). 69 B -> 65 B bus = 2 beats,
+    1 byte in the 2nd (worst case). Writes throughput.csv.
+    """
+    tb = TB(dut)
+    await tb.reset()
+    frames = {L: B("tcp", src_ip="192.168.0.1", payload_len=L - FCS - 54) for L in SIZES}
+    assert all(len(f) == L - FCS for L, f in frames.items())
+    await config_backend1(tb, {table_idx(frames[SIZES[0]])})
+
+    rows = []
+    for L in SIZES:
+        f = frames[L]
+        tb.out_beats.clear()
+        for _ in range(N_PKTS):
+            await tb.tx_src.send(AxiStreamFrame(f, tuser=0))
+        for _ in range(N_PKTS):
+            check_lb(bytes((await tb.tx_snk.recv()).tdata), f)
+        await ClockCycles(dut.cmac_clk, 2)
+
+        cyc = [c for c, _ in tb.out_beats]
+        beats = len(cyc)
+        span = cyc[-1] - cyc[0] + 1
+        bpp = math.ceil((L - FCS) / 64)
+        assert beats == N_PKTS * bpp, (L, beats)
+        sim_mpps = F_CMAC * N_PKTS / span / 1e6
+        line_mpps = 100e9 / ((L + WIRE_OVH) * 8) / 1e6
+        rows.append(dict(frame_B=L, bus_B=L - FCS, beats_per_pkt=bpp,
+                         beats_per_cycle=round(beats / span, 4),
+                         sim_Mpps=round(sim_mpps, 2),
+                         sim_Gbps_bus=round(sim_mpps * (L - FCS) * 8 / 1e3, 1),
+                         line_100G_Mpps=round(line_mpps, 2),
+                         headroom=round(sim_mpps / line_mpps, 2)))
+        dut._log.info("%s", rows[-1])
+        assert beats == span, f"{L} B: {span - beats} idle cycles in {span}"
+
+    with open("throughput.csv", "w", newline="") as fh:
+        wr = csv.DictWriter(fh, fieldnames=rows[0].keys())
+        wr.writeheader(); wr.writerows(rows)
+
+
+@cocotb.test()
+async def test_beatlane(dut):
+    """One mixed back-to-back burst; dumps per-beat in/out log to beatlane.csv (fig B)."""
+    tb = TB(dut)
+    await tb.reset()
+    sizes = [64, 128, 69, 256]                                # frame incl. FCS
+    frames = [B("tcp", src_ip="192.168.0.1", payload_len=L - FCS - 54) for L in sizes]
+    await config_backend1(tb, {table_idx(frames[0])})
+    tb.in_beats.clear(); tb.out_beats.clear(); tb.out_bytes.clear()
+    for f in frames:
+        await tb.tx_src.send(AxiStreamFrame(f, tuser=0))
+    for f in frames:
+        check_lb(bytes((await tb.tx_snk.recv()).tdata), f)
+    await ClockCycles(dut.cmac_clk, 2)
+
+    t0 = tb.in_beats[0][0]
+    rows = []
+    for side, beats in (("in", tb.in_beats),
+                        ("out", [(c, l, n) for (c, l), n in zip(tb.out_beats, tb.out_bytes)])):
+        pkt = 0
+        for c, last, n in beats:
+            rows.append(dict(side=side, cycle=c - t0, pkt=pkt, frame_B=sizes[pkt], tlast=last, bytes=n))
+            pkt += last
+    with open("beatlane.csv", "w", newline="") as fh:
+        wr = csv.DictWriter(fh, fieldnames=rows[0].keys())
+        wr.writeheader(); wr.writerows(rows)
+    out_c = [r["cycle"] for r in rows if r["side"] == "out"]
+    in_c = [r["cycle"] for r in rows if r["side"] == "in"]
+    assert out_c == [c + LATENCY for c in in_c], "out != in shifted by LATENCY"
