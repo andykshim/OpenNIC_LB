@@ -126,6 +126,56 @@ def fig_pipeline():
     fig.tight_layout(pad=0.3)
     save(fig, "fig_pipeline")
 
+def fig_datapath():
+    """Block diagram: TX path through the plugin, cycles per stage, tables on AXI-Lite."""
+    blocks = [("in\nreg", 1), ("parser", 1), ("hash", 1), ("lookup", 3), ("rewrite", 2), ("out\nreg", 1)]
+    fig, ax = plt.subplots(figsize=(3.5, 1.45))
+    w, gap, h, y0 = 0.62, 0.16, 0.62, 1.0
+    x = 0.95
+    xs = {}
+    for name, cyc in blocks:
+        slice_ = "reg" in name
+        ax.add_patch(Rectangle((x, y0), w, h, fc="white" if slice_ else "#e8f1fc",
+                               ec=INK2 if slice_ else S1, lw=0.8, ls="--" if slice_ else "-", zorder=2))
+        ax.text(x + w / 2, y0 + h / 2, name, ha="center", va="center", fontsize=6, color=INK)
+        ax.text(x + w / 2, y0 - 0.1, str(cyc), ha="center", va="top", fontsize=6, color=INK2)
+        xs[name] = x
+        x += w + gap
+    xend = x - gap
+    # arrows between blocks + in/out of the plugin
+    for (a, _), (b, _) in zip(blocks, blocks[1:]):
+        ax.annotate("", xy=(xs[b], y0 + h / 2), xytext=(xs[a] + w, y0 + h / 2),
+                    arrowprops=dict(arrowstyle="-|>", color=INK, lw=0.7, shrinkA=0, shrinkB=0))
+    ax.annotate("", xy=(xs["in\nreg"], y0 + h / 2), xytext=(0.05, y0 + h / 2),
+                arrowprops=dict(arrowstyle="-|>", color=INK, lw=0.7, shrinkA=0, shrinkB=0))
+    ax.annotate("", xy=(xend + 0.85, y0 + h / 2), xytext=(xend, y0 + h / 2),
+                arrowprops=dict(arrowstyle="-|>", color=INK, lw=0.7, shrinkA=0, shrinkB=0))
+    ax.text(0.05, y0 + h / 2 + 0.1, "from host\n(QDMA)", ha="left", va="bottom", fontsize=5.5, color=INK2)
+    ax.text(xend + 0.85, y0 + h / 2 + 0.1, "to\nCMAC TX", ha="right", va="bottom", fontsize=5.5, color=INK2)
+    ax.text(xs["in\nreg"], y0 - 0.1, "cycles:", ha="right", va="top", fontsize=6, color=INK2)
+    ax.text((xs["in\nreg"] + xend) / 2, y0 - 0.32, "total 9 cycles = 27.9 ns at 322 MHz",
+            ha="center", va="top", fontsize=6, color=INK)
+    # what flows forward, above the arrows
+    for a, lab in (("parser", "5-tuple"), ("hash", "index"), ("lookup", "MAC, IP")):
+        ax.text(xs[a] + w + gap / 2, y0 + h + 0.06, lab, ha="center", va="bottom", fontsize=5, color=INK2)
+    # tables above lookup, written over AXI-Lite
+    tx, tw, th, ty = xs["lookup"] + w / 2 - 1.2, 2.4, 0.36, y0 + h + 0.42
+    for i, lab in enumerate(["Maglev table\n65,537 x 8 b", "backend table\n256 x 81 b"]):
+        bx = tx + i * (tw / 2 + 0.04)
+        ax.add_patch(Rectangle((bx, ty), tw / 2 - 0.02, th, fc="#fdeee5", ec=S2, lw=0.8, zorder=2))
+        ax.text(bx + tw / 4 - 0.01, ty + th / 2, lab, ha="center", va="center", fontsize=5, color=INK)
+    ax.annotate("", xy=(xs["lookup"] + w / 2, y0 + h), xytext=(xs["lookup"] + w / 2, ty),
+                arrowprops=dict(arrowstyle="<->", color=INK2, lw=0.6, shrinkA=0, shrinkB=0))
+    ax.annotate("", xy=(tx, ty + th / 2), xytext=(0.05, ty + th / 2),
+                arrowprops=dict(arrowstyle="-|>", color=S2, lw=0.7, shrinkA=0, shrinkB=0))
+    ax.text(0.05, ty + th / 2 + 0.06, "host, AXI-Lite\n(125 MHz)", ha="left", va="bottom", fontsize=5.5, color=INK2)
+    ax.set_xlim(0, xend + 0.9)
+    ax.set_ylim(0.5, ty + th + 0.1)
+    ax.axis("off")
+    fig.tight_layout(pad=0.1)
+    save(fig, "fig_datapath")
+
+
 def save(fig, name):
     fig.savefig(HERE / f"{name}.pdf")
     fig.savefig(HERE / f"{name}.png", dpi=200)
@@ -136,3 +186,4 @@ def save(fig, name):
 if __name__ == "__main__":
     fig_throughput()
     fig_pipeline()
+    fig_datapath()
