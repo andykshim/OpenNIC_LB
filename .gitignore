@@ -10,4 +10,8 @@ sim/**/results.xml
 *.vcd
 *.fst
 results/**/*.log
-papers/
+deliverables/report/related_works/
+deliverables/presentation/
+sim/**/*.csv
+*Zone.Identifier
+deliverables/report/related_works.md

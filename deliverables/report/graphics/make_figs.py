@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 
 HERE = Path(__file__).resolve().parent
-SIM = HERE.parents[1] / "results" / "sim"
+SIM = HERE.parents[2] / "results" / "sim"
 
 INK, INK2, GRID = "#191919", "#666666", "#d9d9d9"
 S1, S2 = "#257de0", "#f47230"                      # categorical slots 1, 2
